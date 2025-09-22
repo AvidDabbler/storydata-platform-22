@@ -1,0 +1,19 @@
+﻿label,from,to,value,rank
+Taxes,General Fund,Taxes,46207899,1
+Sales & Use Tax,Sales & Use Tax,General Fund,23516000,2
+General Fund,General Fund,Public Safety,23341265,3
+Property Tax,Property Tax,General Fund,17255000,4
+General Fund,General Fund,General Government,13494960,5
+General Fund,Community Development,General Fund,5398733,6
+Franchise Tax,General Fund,Franchise Tax,4431000,7
+Charges for Services,Charges for Services,General Fund,4060345,8
+General Fund,General Fund,Public Works,3038080,9
+Developer Contributions,Developer Contributions,General Fund,2498780,10
+Licenses and Permits,General Fund,Licenses and Permits,2353249,11
+Other Taxes,Other Taxes,General Fund,654000,12
+Fines and Forfeitures,General Fund,Fines and Forfeitures,626384,13
+Intergovernmental,Intergovernmental,General Fund,594601,14
+Other,General Fund,Other,476783,15
+Transient Occupancy Tax,Transient Occupancy Tax,General Fund,352000,16
+General Fund,General Fund,Principal Retirement,170000,17
+General Fund,Interest and Fiscal Charges,General Fund,161699,18

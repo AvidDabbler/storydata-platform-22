@@ -1,0 +1,55 @@
+---
+import clsx from 'clsx';
+import type { zTimelineColleciton } from 'content/timeline';
+// @ts-ignore
+import { z } from 'zod';
+
+const { events } = Astro.props as {
+  events: z.infer<typeof zTimelineColleciton>;
+};
+---
+
+<div class="w-full overflow-hidden">
+  <ul class="timeline px-6 max-w-[2200px] timeline-vertical">
+    {
+      events.map((el, index) => {
+        return (
+          <li>
+            <hr class={clsx(index == 0 && 'hidden')} />
+            <div
+              class={clsx(
+                index % 2 == 0 ? 'timeline-end' : 'timeline-start',
+                ' mx-6',
+              )}>
+              {el.image != '' && (
+                <figure class=" px-4 mx-auto max-w-md lg:col-span-3 ">
+                  <img
+                    class="border border-base-300 border-b-0 shadow-2xl mx-auto rounded-t"
+                    src={el.image}
+                    alt={el.imageAlt}
+                  />
+                </figure>
+              )}
+              <div class="card-border border-secondary shadow-2xl card lg:card-side ">
+                <div class="card-body p-2 md:p-4 ">
+                  <h2 class="card-title">{el.title}</h2>
+                  <p>{el.description}</p>
+                </div>
+              </div>
+            </div>
+
+            <time
+              class={clsx(
+                index % 2 == 0 ? 'timeline-start' : 'timeline-end',
+                'shadow-lg border-primary border-2 timeline-box text-xl mx-6',
+              )}>
+              {el.label}
+            </time>
+
+            <hr class={clsx(events.length - index == 1 && 'hidden')} />
+          </li>
+        );
+      })
+    }
+  </ul>
+</div>

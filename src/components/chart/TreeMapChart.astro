@@ -1,0 +1,6 @@
+---
+import { TreeMapChart as TC } from './TreeMapChart.tsx';
+const props = Astro.props;
+---
+
+<TC client:only="react" chartProps={props.chartProps} />

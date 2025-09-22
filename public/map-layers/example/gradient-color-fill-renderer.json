@@ -1,0 +1,23 @@
+{
+    "type": "simple",
+    "symbol": {
+        "type": "simple-fill"
+    },
+    "visualVariables": [
+        {
+            "type": "color",
+            "field": "POPULATION",
+            "normalizationField": "SQ_KM",
+            "stops": [
+                {
+                    "value": 100,
+                    "color": "#fffcd4"
+                },
+                {
+                    "value": 500,
+                    "color": "#0d2644"
+                }
+            ]
+        }
+    ]
+}

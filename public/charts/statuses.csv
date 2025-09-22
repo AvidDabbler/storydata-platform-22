@@ -1,0 +1,6 @@
+name,label,hint,value,borderWidth,backgroundColor
+open,Open,Unresolved and active issue,1,1,#22C55E
+in_progress,In Progress,Work is underway,2,1,#EAB308
+resolved,Resolved,Marked as fixed or complete,3,2,#6366F1
+closed,Closed,Closed and archived,4,1,#9CA3AF
+reopened,Reopened,Reactivated due to recurrence,5,2,#EF4444

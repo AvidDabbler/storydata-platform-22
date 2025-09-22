@@ -1,0 +1,108 @@
+@import 'tailwindcss';
+@plugin "@tailwindcss/typography";
+@plugin "daisyui";
+
+/* pt-serif-regular - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 400;
+  src: url('./fonts/pt-serif-v18-latin-regular.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* pt-serif-italic - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'PT Serif';
+  font-style: italic;
+  font-weight: 400;
+  src: url('./fonts/pt-serif-v18-latin-italic.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* pt-serif-700 - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'PT Serif';
+  font-style: normal;
+  font-weight: 700;
+  src: url('./fonts/pt-serif-v18-latin-700.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+/* pt-serif-700italic - latin */
+@font-face {
+  font-display: swap;
+  /* Check https://developer.mozilla.org/en-US/docs/Web/CSS/@font-face/font-display for other options. */
+  font-family: 'PT Serif';
+  font-style: italic;
+  font-weight: 700;
+  src: url('./fonts/pt-serif-v18-latin-700italic.woff2') format('woff2');
+  /* Chrome 36+, Opera 23+, Firefox 39+, Safari 12+, iOS 10+ */
+}
+
+.font-playfair-display,
+.serif,
+h1,
+h2,
+h3 {
+  font-family: 'PT Serif';
+}
+
+.card {
+  @apply bg-base-100 shadow-md;
+}
+
+arcgis-map {
+  display: block;
+  height: 100vh;
+}
+
+.colored-bg {
+  background-image: linear-gradient(to right bottom,
+      #dce2ec,
+      #e6e9f1,
+      #eff0f5,
+      #f7f7fa,
+      #ffffff);
+}
+
+.btn-primary {
+  @apply text-white;
+}
+
+.object-fit {
+  object-fit: contain !important;
+}
+
+.bust-out {
+  margin: 1em -100%;
+  /* old browsers fallback */
+  margin: 1em calc(50% - 50vw);
+}
+
+.prose hr {
+  @apply my-8 leading-loose;
+}
+
+.prose ol {
+  @apply my-2 leading-loose;
+}
+
+.prose p {
+  @apply my-4 leading-loose;
+}
+
+.prose {
+  p {
+    img {
+      @apply mx-auto;
+    }
+  }
+
+}

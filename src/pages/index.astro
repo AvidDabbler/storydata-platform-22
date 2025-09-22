@@ -1,0 +1,157 @@
+---
+import MarkdownRenderer from '@components/markdown';
+import SectionCard from '@components/section-card.astro';
+import Timeline from '@components/Timeline.astro';
+import Layout from '@layouts/Layout.astro';
+import { getHomePage } from 'queries/home';
+import { getAllChapters } from 'queries/chapter';
+import { getTimeline } from 'queries/timeline';
+
+const homePage = await getHomePage();
+const sections = await getAllChapters();
+const timeline = await getTimeline();
+---
+
+<Layout title={homePage.data.title}>
+  <main class="bg-base-200 w-screen">
+    <div class="max-w-screen gap-12 grid py-6 bg-base-200">
+      <!-- Hero Section -->
+      <section class="max-w-screen relative flex items-end justify-center">
+        <!-- Background Image -->
+        <figure class="w-full h-[80vh]">
+          <img
+            src={homePage.data.heroImg}
+            alt={homePage.data.heroAlt}
+            class="object-cover absolute w-full h-full"
+          />
+        </figure>
+
+        <!-- Overlay Content -->
+        <div
+          class="relative bg-base-100/80 max-w-screen my-12 py-6 px-8 md:px-24 shadow-md">
+          <h1
+            class="serif text-primary text-[80px] md:text-[120px] font-bold leading-tight justify-center">
+            {homePage.data.title}
+          </h1>
+          <h2 class="text-3xl mt-4">
+            {homePage.data.aboutSnippet}
+          </h2>
+        </div>
+      </section>
+
+      <section class="mt-6 grid gap-6">
+        <!-- About Section -->
+        <div class="w-9/10 md:w-5/6 mx-auto card bg-base-200 shadow-lg mt-6">
+          <section class="card-body">
+            <MarkdownRenderer
+              components={{}}
+              markdown={homePage.data.aboutParagraph}
+              className="prose-xl gap-5 grid max-w-none"
+            />
+          </section>
+        </div>
+      </section>
+
+      <!-- Expanded Readings -->
+      <section class="mt-6 grid gap-6">
+        <div class="grid md:w-1/2 mx-auto">
+          <h2
+            class="serif text-5xl text-primary text-center mx-auto font-semibold">
+            Expanding Sections
+          </h2>
+          <div class="divider"></div>
+        </div>
+        <div class="flex flex-wrap gap-6 justify-center">
+          {
+            sections.map((el: any) => {
+              return (
+                <div class="card flex p-4 flex-col justify-between bg-white w-9/10 md:w-80 shadow-xl">
+                  <figure class="my-auto">
+                    <img
+                      class="max-w-lg w-full mx-auto"
+                      src={el.data.previewImage}
+                      alt={el.data.previewImage}
+                    />
+                  </figure>
+                  <div class="h-full justify-between flex flex-col">
+                    <h3 class="font-semibold text-4xl text-center card-title justify-center items-center my-auto">
+                      {el.data.title}
+                    </h3>
+                    <h4 class="line-clamp-5 text-lg px-3">{el.data.snippet}</h4>
+                    <a
+                      href={`/chapter/${el.slug}`}
+                      class="text-white btn btn-primary mt-3">
+                      Read more
+                    </a>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <!-- Shallow Dive -->
+      <section class="mt-6 grid gap-6">
+        <div class="grid gap-10">
+          <div class="grid md:w-1/2 mx-auto">
+            <h2
+              class="serif text-5xl text-primary text-center mx-auto font-semibold">
+              Shallow Dive
+            </h2>
+            <div class="divider"></div>
+          </div>
+          {
+            homePage.data.leadIn.map((section) => {
+              return (
+                <div class="flex p-4 flex-col justify-between mx-auto gap-3 w-9/10 md:w-4/5 max-w-[1000px]">
+                  <img class="mx-auto w-full max-w-lg" src={section.image} />
+                  <div class="card">
+                    <div class="card-body">
+                      <MarkdownRenderer markdown={section.paragraph} />
+                    </div>
+                  </div>
+                </div>
+              );
+            })
+          }
+        </div>
+      </section>
+
+      <!-- Chapters  -->
+      <section class="mt-6 grid gap-6">
+        <div class="grid md:w-1/2 mx-auto">
+          <h2
+            class="serif text-5xl text-primary text-center mx-auto font-semibold">
+            Chapters
+          </h2>
+          <div class="divider"></div>
+        </div>
+        {
+          sections.map((el: any) => {
+            return (
+              <SectionCard
+                img={el.data.largeImage}
+                imgAlt={el.data.largeImage}
+                title={el.data.title}
+                snippet={el.data.snippet}
+                link={`/chapter/${el.slug}`}
+              />
+            );
+          })
+        }
+      </section>
+
+      <section class="mt-6 grid gap-6">
+        <div class="grid md:w-1/2 mx-auto">
+          <h2
+            class="serif text-5xl text-primary text-center mx-auto font-semibold">
+            How we got here
+          </h2>
+          <div class="divider"></div>
+        </div>
+        <Timeline events={timeline} />
+      </section>
+    </div>
+  </main>
+</Layout>

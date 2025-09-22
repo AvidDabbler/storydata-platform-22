@@ -1,0 +1,31 @@
+---
+import Layout from '@layouts/Layout.astro';
+import Container from '@components/container.astro';
+import Sectionhead from '@components/sectionhead.astro';
+import { getHomePage } from 'queries/home';
+
+const homePage = await getHomePage();
+---
+
+<Layout title="About">
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{homePage.data.aboutPage.title}</Fragment>
+      <Fragment slot="desc">{homePage.data.aboutPage.h1}</Fragment>
+    </Sectionhead>
+    <div class="flex text-center flex-col gap-6 mx-auto max-w-4xl mt-16">
+      <img
+        src={homePage.data.aboutPage.image}
+        class="max-w-2xl mx-auto"
+        alt={homePage.data.aboutPage.imageAlt}
+      />
+      <h2 class="font-bold text-4xl text-gray-800">
+        {homePage.data.aboutPage.h1}
+      </h2>
+      <p class="text-xl leading-relaxed text-slate-500">
+        {homePage.data.aboutPage.description}
+      </p>
+      <a class="w-xs btn mx-auto btn-primary btn-lg" href="/contact">Contact</a>
+    </div>
+  </Container>
+</Layout>

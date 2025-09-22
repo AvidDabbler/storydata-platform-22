@@ -1,0 +1,6 @@
+name,label,hint,value,borderWidth,backgroundColor
+email,Email,Messages received via email,1,1,#6B7280
+sms,SMS,Text message communication,2,1,#F59E0B
+phone,Phone,Voice call records,3,2,#10B981
+web,Web,Submitted through website,4,1,#3B82F6
+radio,Radio,Communication from dispatch,5,2,#EF4444

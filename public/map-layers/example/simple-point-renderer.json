@@ -1,0 +1,12 @@
+{
+    "type": "simple",
+    "symbol": {
+        "type": "simple-marker",
+        "size": 6,
+        "color": "black",
+        "outline": {
+            "width": 0.5,
+            "color": "white"
+        }
+    }
+}

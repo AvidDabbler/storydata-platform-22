@@ -1,0 +1,10 @@
+---
+import { PieChart as PC } from './PieChart';
+import type { ChartProps } from '@components/chart';
+
+const props = Astro.props as {
+  chartProps: ChartProps;
+};
+---
+
+<PC chartProps={props.chartProps} client:load />

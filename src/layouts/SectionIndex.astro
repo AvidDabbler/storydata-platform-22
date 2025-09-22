@@ -1,0 +1,23 @@
+---
+import Container from '@components/container.astro';
+import Layout from './Layout.astro';
+import Sectionhead from '@components/sectionhead.astro';
+
+const { title, description, h1 } = Astro.props;
+---
+
+<Layout title={title}>
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">{h1}</Fragment>
+      <Fragment slot="desc">
+        {description}
+      </Fragment>
+    </Sectionhead>
+    <main class="mt-16 bg-base-200 min-h-screen gap-6">
+      <ul class="grid gap-16 max-w-4xl mx-auto py-6">
+        <slot />
+      </ul>
+    </main>
+  </Container></Layout
+>

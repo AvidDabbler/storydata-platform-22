@@ -1,0 +1,15 @@
+---
+import type { ChartProps } from '@components/chart';
+import { SankeyChart as SKC } from './SankeyChart';
+
+const props = Astro.props as {
+  chartProps: ChartProps;
+  colorsFile: string;
+};
+---
+
+<SKC
+  client:only="react"
+  chartProps={props.chartProps}
+  colorsFile={props.colorsFile}
+/>

@@ -1,0 +1,7 @@
+---
+import { BarLineChart as BLC } from './BarLineChart.tsx';
+
+const props = Astro.props;
+---
+
+<BLC client:only="react" type={props.type} chartProps={props.chartProps} />

@@ -1,0 +1,31 @@
+{
+    "type": "simple",
+    "symbol": {
+        "type": "point-3d",
+        "symbolLayers": [
+            {
+                "type": "object",
+                "resource": {
+                    "primitive": "cylinder"
+                },
+                "material": {
+                    "color": "purple"
+                }
+            }
+        ]
+    },
+    "visualVariables": [
+        {
+            "type": "size",
+            "axis": "height",
+            "valueExpression": "$feature.SUM_U3Value / 10000",
+            "valueUnit": "meters"
+        },
+        {
+            "type": "size",
+            "axis": "width",
+            "valueExpression": "200",
+            "valueUnit": "meters"
+        }
+    ]
+}

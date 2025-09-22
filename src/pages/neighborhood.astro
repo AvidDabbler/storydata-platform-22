@@ -1,0 +1,32 @@
+---
+import SectionCard from '@components/section-card.astro';
+import { getCollection } from 'astro:content';
+import SectionIndex from '@layouts/SectionIndex.astro';
+
+// Filter section entries with 'draft: false' & date before current date
+const publishedsectionEntries = await getCollection('neighborhoods');
+
+// Sort content entries by publication date
+publishedsectionEntries.sort(function (a, b) {
+  return a.data.title.localeCompare(b.data.title);
+});
+---
+
+<SectionIndex
+  title={'Neighborhoods'}
+  h1="Neighborhoods"
+  description="We write about building startups and thoughts going on our mind.">
+  {
+    publishedsectionEntries.map((el) => {
+      return (
+        <SectionCard
+          img={el.data.largeImage}
+          imgAlt={el.data.largeImage}
+          title={el.data.title}
+          snippet=""
+          link={`/neighborhood/${el.slug}`}
+        />
+      );
+    })
+  }
+</SectionIndex>>

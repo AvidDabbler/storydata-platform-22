@@ -1,0 +1,49 @@
+---
+import { clsx } from 'clsx';
+import ArcGIS3DMap from './Arcmap';
+import MapUpdate from './MapUpdate';
+import { type MapSectionsProps } from './map-sections.ts';
+const { mapStart, mapSections, layers } = Astro.props as MapSectionsProps;
+---
+
+<div class={clsx('bg-base-300 grid md:flex-row md:flex bust-out')}>
+  <div class="sticky h-screen w-full md:w-1/2 bg-base-200 top-0">
+    <ArcGIS3DMap
+      client:only="react"
+      lon={parseFloat(mapStart.lon)}
+      lat={parseFloat(mapStart.lat)}
+      alt={parseFloat(mapStart.alt)}
+      layers={layers}
+    />
+  </div>
+  <MapUpdate
+    client:only="react"
+    lon={parseFloat(mapStart.lon)}
+    lat={parseFloat(mapStart.lat)}
+    alt={parseFloat(mapStart.alt)}
+  />
+  <div
+    class="z-30 w-full bg-info/0 text-base-100 flex flex-col gap-[120vh] pb-[30vh] px-6 md:gap-[60vh] md:w-1/2 md:bg-info">
+    {
+      mapSections &&
+        mapSections.map((section) => {
+          return (
+            <div class="bg-info text-white md:py-24 rounded px-6 md:px-0">
+              {section.title ? (
+                <h3 class="text-white">{section.title}</h3>
+              ) : null}
+              <p>{section.content}</p>
+              {section.mapUpdate ? (
+                <MapUpdate
+                  client:only="react"
+                  lon={parseFloat(section.mapUpdate.lon)}
+                  lat={parseFloat(section.mapUpdate.lat)}
+                  alt={parseFloat(section.mapUpdate.alt)}
+                />
+              ) : null}
+            </div>
+          );
+        })
+    }
+  </div>
+</div>

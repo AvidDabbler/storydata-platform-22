@@ -1,0 +1,73 @@
+---
+import { MoveRight } from 'lucide-react';
+import Container from '@components/container.astro';
+import Layout from './Layout.astro';
+
+const { article, nextArticle, nextLink } = Astro.props;
+---
+
+<Layout title={article.title}>
+  <Container class="bg-base-200 z-2">
+    <div
+      class="w-full md:w-4/5 py-3 lg:py-12 mx-auto flex flex-col-reverse md:flex-row">
+      <!-- Scrolling Text Section -->
+      <div
+        class="mx-auto p-3 sm:p-6 w-full lg:p-20 max-w bg-base-100 grid gap-2 md:gap-3 lg:gap-6">
+        <div class="text-center">
+          <h1
+            class="text-4xl w-full mb-2 lg:text-5xl font-bold lg:tracking-tight mt-1 lg:leading-tight">
+            {article.title}
+          </h1>
+          <span
+            class="text-primary uppercase tracking-wider text-xl font-medium">
+            {article.category}
+          </span>
+          <div class="divider mt-2 mb-8"></div>
+          <div class="flex-wrap gap-5 font-medium mt-3 justify-center flex">
+            {
+              article.tags.map((tag, i) => {
+                const count = i + 1;
+                return (
+                  <>
+                    <span class="text-md text-secondary">{tag}</span>
+                    {count != article.tags.length ? (
+                      <div class="divider mx-0 divider-horizontal" />
+                    ) : null}
+                  </>
+                );
+              })
+            }
+          </div>
+        </div>
+
+        <img src={article.largeImage} class="w-full" />
+
+        <div class="grid w-full"></div>
+        <div
+          class="prose prose-lg md:prose-xl max-w-none grid prose-headings:p-0">
+          <slot />
+        </div>
+      </div>
+    </div>
+
+    {
+      nextArticle ? (
+        <div class="card my-4 max-w-2xl mx-auto">
+          <div class="card-body w-4/5 mx-auto gap-3 ">
+            <div class="font-sans mx-auto flex flex-col justify-center items-center gap-4 ">
+              <h2 class="card-title text-2xl">{nextArticle.data.title}</h2>
+              <img class="max-w-sm" src={nextArticle.data.previewImage} />
+              <p>{nextArticle.data.snippet}</p>
+            </div>
+            <div class="mx-auto">
+              <a class="btn btn-primary" href={nextLink}>
+                Next Page
+                <MoveRight />
+              </a>
+            </div>
+          </div>
+        </div>
+      ) : null
+    }
+  </Container>
+</Layout>

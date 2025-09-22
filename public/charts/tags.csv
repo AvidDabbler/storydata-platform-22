@@ -1,0 +1,6 @@
+name,label,hint,value,borderWidth,borderColor
+priority,Priority,Urgency level of the issue,3,2,#FF0000
+status,Status,Current state of the request,1,2,#00FF00
+severity,Severity,Impact level on service,4,2,#FFA500
+department,Department,Which team is responsible,2,1,#0000FF
+category,Category,Classification of issue,5,1,#800080

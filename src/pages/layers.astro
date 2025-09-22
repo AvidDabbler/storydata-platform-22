@@ -1,0 +1,16 @@
+---
+import { getAllLayers } from 'queries/layers';
+
+const layers = await getAllLayers();
+const data = {
+  layers,
+  time: new Date().toISOString(), // Note: would be *build time* not runtime
+};
+
+return new Response(JSON.stringify(data), {
+  status: 200,
+  headers: {
+    'Content-Type': 'application/json',
+  },
+});
+---

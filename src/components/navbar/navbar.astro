@@ -1,0 +1,89 @@
+---
+import Container from '@components/container.astro';
+import Dropdown from './dropdown.astro';
+import { Astronav, MenuItems, MenuIcon } from 'astro-navbar';
+import { getCollection } from 'astro:content';
+import { getHomePage } from 'queries/home';
+
+const sects = await getCollection('chapters');
+const neighbrhds = await getCollection('neighborhoods');
+
+const sections = {
+  title: 'Chapters',
+  children: sects.map((el) => {
+    // @ts-ignore
+    return { title: el.data.title, path: `/chapter/${el.slug}` };
+  }),
+};
+
+const neighborhoods = {
+  title: 'Neighborhoods',
+  children: neighbrhds.map((el) => {
+    // @ts-ignore
+    return { title: el.data.title, path: `/neighborhood/${el.slug}` };
+  }),
+};
+
+const menuitems = [
+  {
+    title: 'About',
+    path: '/about',
+  },
+  {
+    title: 'Contact',
+    path: '/contact',
+  },
+];
+const homepage = await getHomePage();
+---
+
+<Container class="z-50 bg-white relative px-6">
+  <header
+    class="z-50 bg-white relative flex flex-col lg:flex-row justify-between items-center py-5">
+    <Astronav>
+      <div class="flex w-full justify-between items-center">
+        <a href="/" class="grid text-lg h-full w-20">
+          <figure>
+            <img
+              src={homepage.data.logo}
+              class="w-full h-full"
+              alt="home logo"
+            />
+          </figure>
+        </a>
+
+        <div class="block sm:hidden">
+          <MenuIcon class="w-6 h-6 text-gray-800" />
+        </div>
+        <MenuItems class="hidden sm:flex">
+          <ul class="flex flex-col sm:flex-row gap-3">
+            {
+              sections.children.length > 0 && (
+                <Dropdown title={sections.title} children={sections.children} />
+              )
+            }
+            {
+              neighborhoods.children.length > 0 && (
+                <Dropdown
+                  title={neighborhoods.title}
+                  children={neighborhoods.children}
+                />
+              )
+            }
+            {
+              menuitems.map((item) => (
+                <li>
+                  <a
+                    href={item.path}
+                    class="flex lg:px-3 py-2 items-center text-gray-600 hover:text-gray-900">
+                    <span> {item.title}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ul>
+        </MenuItems>
+      </div>
+    </Astronav>
+  </header>
+</Container>

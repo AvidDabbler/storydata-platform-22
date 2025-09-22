@@ -1,0 +1,11 @@
+{
+    "type": "simple",
+    "symbol": {
+        "type": "simple-fill",
+        "color": "purple",
+        "outline": {
+            "width": 1,
+            "color": "white"
+        }
+    }
+}

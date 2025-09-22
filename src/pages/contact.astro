@@ -1,0 +1,30 @@
+---
+import Contactform from '@components/contactform.astro';
+import Container from '@components/container.astro';
+import Sectionhead from '@components/sectionhead.astro';
+import Layout from '@layouts/Layout.astro';
+import { getHomePage } from 'queries/home';
+
+const homePage = await getHomePage();
+---
+
+<Layout title="Contact">
+  <Container>
+    <Sectionhead>
+      <Fragment slot="title">
+        {homePage.data.contactPage.title}
+      </Fragment>
+      <h2 slot="desc" class="max-w-lg text-xl mx-auto">
+        {homePage.data.contactPage.h1}
+      </h2>
+    </Sectionhead>
+    <div class="grid gap-10 mx-auto max-w-2xl">
+      <p class="text-lg leading-relaxed text-slate-500 mt-3">
+        {homePage.data.contactPage.description}
+      </p>
+      <div class="max-w-lg w-full mx-auto">
+        <Contactform accessKey={homePage.data.contactPage.web3FormAccessKey} />
+      </div>
+    </div>
+  </Container>
+</Layout>

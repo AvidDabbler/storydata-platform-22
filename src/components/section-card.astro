@@ -1,0 +1,21 @@
+---
+const { img, imgAlt, title, snippet, link } = Astro.props;
+---
+
+<div class="card mx-auto max-w-[1000px] grid grid-cols-4 bg-base-100 shadow-lg">
+  <figure class="col-span-2 w-full max-w-lg mx-auto image-fill">
+    <img class="max-w-lg" src={img} alt={imgAlt} />
+  </figure>
+  <div class="card-body col-span-2 p-8">
+    <h3
+      class="font-semibold text-4xl text-center card-title justify-center items-center my-auto">
+      {title}
+    </h3>
+    <p class="line-clamp-8 text-gray-600 text-lg mt-2">
+      {snippet}
+    </p>
+    <div class="card-actions justify-end">
+      <a href={link} class="text-white btn btn-primary mt-2"> Read more </a>
+    </div>
+  </div>
+</div>

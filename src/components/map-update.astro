@@ -1,0 +1,6 @@
+---
+import MU from './MapUpdate.tsx';
+const { lat, lon, alt } = Astro.props as any;
+---
+
+<MU lat={lat} lon={lon} alt={alt} client:only="react" />

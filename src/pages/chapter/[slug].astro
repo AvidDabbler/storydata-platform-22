@@ -1,0 +1,51 @@
+---
+import { getChapter } from 'queries/chapter';
+import TextAndImage from '@components/image-and-text.tsx';
+import SectionLayout from '@layouts/SectionLayout.astro';
+import { getAllChapters } from 'queries/chapter';
+import Button from '@components/ui/button.astro';
+import MapUpdate from '@components/map-update.astro';
+import Quote from '@components/quote';
+import Callout from '@components/call-out';
+import MapSections from '@components/map-sections.astro';
+import BarLineChart from '@components/chart/BarLineChart.astro';
+import PieChart from '@components/chart/PieChart.astro';
+import SankeyChart from '@components/chart/SankeyChart.astro';
+import TreeMapChart from '@components/chart/TreeMapChart.astro';
+
+// Generate a new path for every collection entry
+export async function getStaticPaths() {
+  const sectionEntries = await getAllChapters();
+  return sectionEntries.map((entry) => ({
+    // @ts-ignore tina keys are nto being added
+    params: { slug: entry.slug },
+    props: { entry },
+  }));
+}
+
+// Get the entry directly from the prop on render
+const { entry } = Astro.props;
+const nextArticle = await getChapter(entry.data.nextArticle);
+// @ts-ignore render should be in the type by idk what is happening
+const { Content } = await entry.render();
+---
+
+<SectionLayout
+  article={entry.data}
+  nextArticle={nextArticle}
+  nextLink={`/chapter/${entry.data.nextArticle}`}>
+  <Content
+    components={{
+      Button,
+      MapUpdate,
+      Quote,
+      TextAndImage,
+      Callout,
+      MapSections,
+      BarLineChart,
+      PieChart,
+      SankeyChart,
+      TreeMapChart,
+    }}
+  />
+</SectionLayout>

@@ -1,0 +1,58 @@
+{
+    "type": "simple",
+    "symbol": {
+        "type": "point-3d",
+        "symbolLayers": [
+            {
+                "type": "object",
+                "resource": {
+                    "primitive": "cylinder"
+                },
+                "material": {
+                    "color": "purple"
+                },
+                "anchor": "bottom"
+            }
+        ]
+    },
+    "visualVariables": [
+        {
+            "type": "size",
+            "axis": "height",
+            "valueExpression": "$feature.SUM_U3Value / 10000",
+            "valueUnit": "meters"
+        },
+        {
+            "type": "size",
+            "axis": "width",
+            "valueExpression": "150",
+            "valueUnit": "meters"
+        },
+        {
+            "type": "color",
+            "valueExpression": "$feature.SUM_U3Value",
+            "stops": [
+                {
+                    "value": 0,
+                    "color": "#fef0d9"
+                },
+                {
+                    "value": 500000,
+                    "color": "#fdcc8a"
+                },
+                {
+                    "value": 1000000,
+                    "color": "#fc8d59"
+                },
+                {
+                    "value": 5000000,
+                    "color": "#e34a33"
+                },
+                {
+                    "value": 10000000,
+                    "color": "#b30000"
+                }
+            ]
+        }
+    ]
+}

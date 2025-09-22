@@ -1,0 +1,45 @@
+{
+  "title": "Main",
+  "events": [
+    {
+      "title": "Data Gathering Begins",
+      "label": "February 2023",
+      "image": "/Chart1_Home-Price-Trends-Following-Economic-Recessions.png",
+      "imageAlt": "Dolor nisi ea eu.",
+      "description": " Urban3 began collecting public data from the Bexar County Appraisal District, City of San Antonio budgets, and infrastructure reports. They focused on parcel-level property values, land use patterns, and infrastructure cost data, laying the groundwork for spatial economic analysis."
+    },
+    {
+      "title": "Geoaccounting Applied",
+      "label": "April 2023",
+      "image": "/Screenshot 2025-02-25 at 7.33.29 AM.png",
+      "imageAlt": "Ullamco do eiusmod esse commodo amet est eu in officia id exercitation duis amet qui.",
+      "description": "Using their signature geoaccounting method, Urban3 mapped tax revenues and infrastructure costs across San Antonio. This revealed where public investments were returning strong value — and where they were not."
+    },
+    {
+      "title": "Value Per Acre Model Created",
+      "label": "May 2023",
+      "image": "/affordability-gap-map-rectangle-ba2d1a.png",
+      "imageAlt": "In exercitation in qui sint voluptate adipisicing commodo Lorem.",
+      "description": " Urban3 produced both 2D and 3D models of Value Per Acre (VPA), clearly showing how compact, mixed-use areas — especially downtown — significantly outperformed low-density sprawl in generating tax revenue per acre."
+    },
+    {
+      "title": "Infrastructure Cost Modeling",
+      "label": "July 2023",
+      "image": "/ChatGPT Image May 14, 2025, 01_08_47 PM.png",
+      "imageAlt": "Aliqua excepteur proident culpa nostrud Lorem sunt deserunt ad proident.",
+      "description": " By comparing San Antonio’s actual spending to projected lifecycle costs, Urban3 identified major shortfalls: $73 million annually in road maintenance, and $49 million in stormwater system funding. These gaps represent long-term liabilities the city must plan for."
+    },
+    {
+      "title": "Equity and Assessment Analysis",
+      "label": "October 2023",
+      "image": "/image-asset.png",
+      "description": "Urban3 assessed fairness in property tax assessments using real sales data and historic redlining overlays. Their findings showed systemic overassessment in low-income areas and underassessment in affluent ones — a fiscal and social justice issue rooted in past policy."
+    },
+    {
+      "title": "Findings Delivered",
+      "label": "January 2024",
+      "image": "/ChatGPT Image May 14, 2025, 01_06_59 PM.png",
+      "description": " Urban3 presented their full report to city officials, planners, and the public. Their recommendations offer a data-driven roadmap to more equitable, financially sustainable development in San Antonio."
+    }
+  ]
+}
